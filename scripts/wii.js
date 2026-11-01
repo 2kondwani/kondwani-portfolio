@@ -249,7 +249,7 @@
     }
 
     for (const f of window.FILMS) {
-      const plays = f.src || f.fallback?.type === 'youtube';
+      const plays = f.src || ['youtube', 'vimeo'].includes(f.fallback?.type);
       add({
         key: `film:${f.id}`,
         list: 'film',
@@ -260,7 +260,7 @@
         badge: { top: 'RATED', big: 'F', bottom: 'FILMMAKER' },
         descriptor: f.client,
         lines: [[`Released ${f.when}`, f.aspect === '9 / 16' ? 'Vertical' : 'Widescreen'], [f.byline], [f.role]],
-        more: [f.summary],
+        more: [f.summary, f.rights].filter(Boolean),
         credits: f.credits,
         theater: plays ? f.id : null,
         action: { label: 'Watch', run: () => (plays ? go('theater', f.id) : openTab(f.fallback.url)) },
@@ -537,7 +537,7 @@
       const f = window.FILMS.find((x) => x.id === id);
       const media = f.src
         ? `<video src="${esc(f.src)}"${f.poster ? ` poster="${esc(f.poster)}"` : ''} controls autoplay playsinline></video>`
-        : `<iframe src="https://www.youtube-nocookie.com/embed/${esc(f.fallback.id)}?autoplay=1&rel=0&modestbranding=1" title="${esc(f.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+        : `<iframe src="${esc(window.Film.embedSrc(f.fallback))}" title="${esc(f.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
       return {
         title: f.title,
         html: `

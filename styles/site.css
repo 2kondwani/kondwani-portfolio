@@ -2732,6 +2732,16 @@ a.logo {
   font-size: 20px;
 }
 
+@media (max-width: 480px) {
+  .strip {
+    gap: 14px;
+  }
+
+  .strip__title {
+    font-size: 17px;
+  }
+}
+
 .strip__bar {
   position: absolute;
   left: 0;
@@ -2826,6 +2836,17 @@ a.logo {
   margin-top: 16px;
   font-size: 14px;
   font-weight: 500;
+}
+
+/* Who owns the original, for remakes of someone else's film. */
+.slate__rights {
+  max-width: 52ch;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
 }
 
 /* Only as tall as its credits, so the ruling lines never fill empty space. */

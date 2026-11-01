@@ -90,6 +90,7 @@
           <p class="slate__byline">${esc(f.byline)}</p>
           <p class="slate__summary">${esc(f.summary)}</p>
           <a class="slate__link" href="${esc(f.fallback.url)}" target="_blank" rel="noopener">${esc(f.fallback.label)} ↗</a>
+          ${f.rights ? `<p class="slate__rights">${esc(f.rights)}</p>` : ''}
         </div>
         <dl class="slate__grid">
           <div><dt>Role</dt><dd>${esc(f.role)}</dd></div>
@@ -179,15 +180,25 @@
   }
 
   // The underline under the index slides to the film in front, like the tabs up top.
+  // When the index is wider than the screen, it scrolls that film into view.
   function moveBar() {
     const item = frames[active];
     const bar = strip.querySelector('.strip__bar');
     if (!item || !bar) return;
     bar.style.width = `${item.offsetWidth}px`;
     bar.style.transform = `translateX(${item.offsetLeft}px)`;
+    strip.scrollTo({ left: item.offsetLeft - (strip.clientWidth - item.offsetWidth) / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
   }
 
   // ---------- Playback ----------
+
+  // The existing upload's own player, for films not hosted on the site yet.
+  const embedSrc = (fb) =>
+    ({
+      youtube: `https://www.youtube-nocookie.com/embed/${fb.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`,
+      vimeo: `https://player.vimeo.com/video/${fb.id}?autoplay=1&dnt=1&title=0&byline=0&portrait=0`,
+      instagram: `https://www.instagram.com/p/${fb.id}/embed/`,
+    })[fb.type];
 
   function play(i) {
     const f = films[i];
@@ -203,10 +214,7 @@
     iframe.title = f.title;
     iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
     iframe.allowFullscreen = true;
-    iframe.src =
-      fb.type === 'youtube'
-        ? `https://www.youtube-nocookie.com/embed/${fb.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`
-        : `https://www.instagram.com/p/${fb.id}/embed/`;
+    iframe.src = embedSrc(fb);
     slide.querySelector('.screen__frame').appendChild(iframe);
     slide.classList.add('is-playing', 'is-embed');
   }
@@ -393,5 +401,6 @@
   window.Film = {
     render,
     pause: () => active >= 0 && stop(active),
+    embedSrc,
   };
 })();

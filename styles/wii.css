@@ -1091,7 +1091,7 @@ button.wii-item:focus-visible {
 
 .wii-credits {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: fit-content(40%) 1fr;
   gap: 2px 14px;
   margin-top: 12px;
   font-size: 14px;

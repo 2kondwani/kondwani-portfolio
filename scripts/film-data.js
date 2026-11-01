@@ -4,9 +4,31 @@
 // HOSTING A FILM ON THIS SITE: put the video in /videos (and a still for the
 // poster), then set `src: 'videos/name.mp4'` and `poster: 'videos/name.jpg'`.
 // The reel switches to its own player and reads the real shape from the file.
-// Until then a slide plays the existing upload named in `fallback`.
+// Until then a slide plays the existing upload named in `fallback` (YouTube,
+// Vimeo or Instagram). A remake of someone else's film carries a `rights` line.
 
 window.FILMS = [
+  {
+    id: 'the-drama',
+    title: 'The Drama',
+    client: 'Scene remake',
+    byline: 'Shot, directed & edited by Kondwani Phiri',
+    role: 'Director, cinematographer & editor',
+    when: 'Oct 2026',
+    aspect: '16 / 9',
+    src: null,
+    poster: 'https://i.vimeocdn.com/video/2215768450-49bd2c22b5a5ec934bdf66749a72a36b86bcfc5546db188980be64b2039af25f-d_1280x720',
+    fallback: { type: 'vimeo', id: '1238572455', url: 'https://vimeo.com/1238572455', label: 'Watch on Vimeo' },
+    summary: 'A scene from The Drama, remade as a coverage assignment for my CTPR 385 class at USC. I shot, directed, and edited it.',
+    rights:
+      'All rights to The Drama are reserved by A24 and the film’s writer and director, Kristoffer Borgli. This remake is a student class exercise and is not affiliated with or endorsed by A24.',
+    credits: [
+      ['Shot, directed & edited by', 'Kondwani Phiri'],
+      ['Starring', 'Emmy Mercy, Sunny Geiger, Douglas Bangura, Sinan Yurday & Madhav Raj'],
+      ['Boom & camera operator', 'Madhav Raj'],
+      ['Original film', 'The Drama, written & directed by Kristoffer Borgli · A24'],
+    ],
+  },
   {
     id: 'one-hundred',
     title: '100%',
