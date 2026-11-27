@@ -8,8 +8,9 @@ JavaScript, deployed on Vercel from `main`.
 - `scripts/*-data.js`: the content (projects, films, photos, Letterboxd, interests).
   Edit these to update the site.
 - `images/`, `reports/`, `screenplays/`, `projects/`: logos, photos and PDFs.
-- `Kondwani-Phiri-Resume.pdf`: the résumé behind the button on About. To update
-  it, replace the file and keep the name. The old Fall '24 address redirects here.
+- `Kondwani-Phiri-Resume.pdf`: the résumé behind the button on About, taken down
+  for now (with the button) because it detailed the AME 408 governor. To bring it
+  back, add the file and the button; point the old Fall '24 redirect back at it.
 - `api/letterboxd.js`: a Vercel function that reads the Letterboxd RSS feed for
   Extra's "Now watching" list, cached for an hour. `scripts/extra-data.js` keeps a
   snapshot for when it can't be reached (and for local servers, which have no API).

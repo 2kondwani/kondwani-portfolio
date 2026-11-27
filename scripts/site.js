@@ -181,8 +181,8 @@
   // ---------- Résumé ----------
 
   // Opens in the site's PDF reader, which can also download it. A modified click
-  // (new tab, save) still gets the plain link.
-  document.getElementById('resume-link').addEventListener('click', (e) => {
+  // (new tab, save) still gets the plain link. The button is off About for now.
+  document.getElementById('resume-link')?.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     e.preventDefault();
     window.openViewer({ title: 'Résumé · Kondwani Phiri', pdf: e.currentTarget.getAttribute('href') });

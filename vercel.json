@@ -26,7 +26,7 @@
     },
     {
       "source": "/Resume%20_Phiri_Kondwani_Fall24.pdf",
-      "destination": "/Kondwani-Phiri-Resume.pdf",
+      "destination": "/#about",
       "permanent": false
     }
   ]

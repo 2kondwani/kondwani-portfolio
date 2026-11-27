@@ -34,6 +34,8 @@ window.ENGINEERING = [
     methods: ['Velocity triangles', 'Airfoil design', '2D CFD', '3D CFD validation'],
     docs: [{ label: 'Critical design review', url: 'reports/AME415-Turbine-Critical-Design-Review.pdf' }],
   },
+  // Only a loose description: the governor is patented, and the course asks that
+  // the part, our design and results, and the report stay off the internet.
   {
     id: 'governor',
     title: 'Centrifugal Governor',
@@ -41,20 +43,15 @@ window.ENGINEERING = [
     context: 'Senior CAD Engineering Project · USC',
     when: 'Spring 2026',
     kind: 'CAD · FEA',
-    drawing: 'governor',
-    cover: '1kQH2iyoIoT9as_hPnVibDu5vg9XvcWVk',
+    drawing: 'withheld',
     team: 'Houzhen Q., Adam Kim, Kondwani Phiri, Eduardo Cortes-Cruz',
     summary: [
-      'A centrifugal governor regulates rotational speed by turning angular velocity into controlled radial displacement: flexible legs on a rigid shaft deflect outward as speed rises. Ours, in MIRAGE 250 CVM, had to fit a fixed annular housing under strict stress, displacement, and frequency limits.',
-      'We ran a full parametric sweep over five geometric variables (L1, L2, t, W, d) in 0.25 mm increments, with a mesh-convergence study behind the FEA. The final design met the stress, axial deflection, radial extent, and manufacturability targets with margin, and came in about 8% over the natural-frequency requirement.',
+      'A senior CAD engineering project at USC: as a team of four, we designed a centrifugal governor in CAD and analyzed it with FEA.',
+      'The original part is patented by the company that designed it, so our design, results, and report aren’t shared online.',
     ],
-    readouts: [
-      { value: 5, label: 'Geometric variables swept' },
-      { value: 0.25, decimals: 2, unit: ' mm', label: 'Sweep increment' },
-      { value: 4, label: 'Person team' },
-    ],
-    methods: ['Parametric sweep', 'FEA', 'Mesh convergence', 'MIRAGE 250 CVM'],
-    docs: [{ label: 'Final report', url: 'reports/AME408-Centrifugal-Governor-Final-Report.pdf' }],
+    readouts: [],
+    methods: ['CAD', 'FEA'],
+    docs: [],
   },
   {
     id: 'lightmeter',

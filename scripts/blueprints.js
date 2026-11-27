@@ -42,26 +42,11 @@
     `);
   }
 
-  // Centrifugal governor: flexible legs between two collars on a shaft, inside its housing.
-  function governor() {
-    const leg = (s) =>
-      L(`M${210 + s * 24} 80C${210 + s * 90} 110 ${210 + s * 90} 200 ${210 + s * 24} 230`) +
-      thin(`M${210 + s * 20} 84C${210 + s * 78} 114 ${210 + s * 78} 196 ${210 + s * 20} 226`);
+  // For a part that can't be shown: an empty view, crossed out.
+  function withheld() {
     return svg(`
-      ${center('M210 6V314')}
-      <path class="bp-thin bp-hidden" d="M80 48H340V262H80Z"/>
-      ${T(332, 42, 'HOUSING', 'end', 9)}
-      ${L('M202 30H218V290H202Z')}
-      ${L('M186 60H234V80H186Z')}${L('M186 230H234V250H186Z')}
-      ${leg(-1)}${leg(1)}
-      ${C(129, 155, 9)}${C(291, 155, 9)}
-      ${L('M150 290H270V302H150Z')}
-      <path class="bp-dim" d="M180 22A30 8 0 1 0 240 22" marker-end="url(#bp-arrow)"/>
-      ${T(252, 18, 'ω', 'start', 13)}
-      ${thin('M186 80H52M186 230H52')}
-      ${dim('M60 80V230')}${T(46, 159, 'L₁', 'middle', 11)}
-      ${thin('M300 155H372')}${T(378, 159, 't', 'start', 11)}
-      ${T(210, 318, 'MIRAGE 250 CVM', 'middle', 9)}
+      ${L('M70 50H350V270H70Z')}
+      ${L('M70 50L350 270M350 50L70 270')}
     `);
   }
 
@@ -181,5 +166,5 @@
     `);
   }
 
-  window.BLUEPRINTS = { turbine, governor, drone, lightmeter, shear, ductedfan };
+  window.BLUEPRINTS = { turbine, withheld, drone, lightmeter, shear, ductedfan };
 })();
