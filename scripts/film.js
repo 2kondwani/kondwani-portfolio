@@ -95,7 +95,7 @@
         <dl class="slate__grid">
           <div><dt>Role</dt><dd>${esc(f.role)}</dd></div>
           <div><dt>Roll</dt><dd>${pad(films.indexOf(f) + 1)} / ${pad(films.length)}</dd></div>
-          ${f.credits.map(([k, v]) => `<div class="slate__wide"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
+          ${f.credits.map(([k, v, half]) => `<div${half ? '' : ' class="slate__wide"'}><dt>${esc(k)}</dt><dd>${[].concat(v).map(esc).join('<br>')}</dd></div>`).join('')}
         </dl>
       </div>`;
   }
@@ -172,6 +172,7 @@
     document.getElementById('reel-next').disabled = i === films.length - 1;
 
     slate.innerHTML = slateMarkup(films[i]);
+    slate.classList.toggle('slate--long', films[i].credits.length > 8);
     if (!reduceMotion) {
       slate.classList.remove('is-clap');
       void slate.offsetWidth;
@@ -188,6 +189,13 @@
     bar.style.width = `${item.offsetWidth}px`;
     bar.style.transform = `translateX(${item.offsetLeft}px)`;
     strip.scrollTo({ left: item.offsetLeft - (strip.clientWidth - item.offsetWidth) / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+
+  // The index fades at whichever edge has more titles past it.
+  function fadeStrip() {
+    const past = strip.scrollWidth - strip.clientWidth - strip.scrollLeft;
+    strip.style.setProperty('--fade-l', strip.scrollLeft > 2 ? '28px' : '0px');
+    strip.style.setProperty('--fade-r', past > 2 ? '28px' : '0px');
   }
 
   // ---------- Playback ----------
@@ -391,7 +399,12 @@
 
     track.addEventListener('scroll', () => raf || (raf = requestAnimationFrame(measure)), { passive: true });
     new ResizeObserver(fitTrack).observe(track);
-    document.fonts.ready.then(moveBar);
+    strip.addEventListener('scroll', fadeStrip, { passive: true });
+    new ResizeObserver(fadeStrip).observe(strip);
+    document.fonts.ready.then(() => {
+      moveBar();
+      fadeStrip();
+    });
     bindDrag();
     bindKeys();
     fitTrack();

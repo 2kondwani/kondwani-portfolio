@@ -2701,6 +2701,8 @@ a.logo {
   overflow-x: auto;
   border-bottom: 1px solid var(--line);
   scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent);
 }
 
 .strip__item {
@@ -2838,7 +2840,7 @@ a.logo {
   font-weight: 500;
 }
 
-/* Who owns the original, for remakes of someone else's film. */
+/* Who owns the film, or the original it remakes. */
 .slate__rights {
   max-width: 52ch;
   margin-top: 18px;
@@ -2867,6 +2869,31 @@ a.logo {
 
 .slate__wide {
   grid-column: 1 / -1;
+}
+
+/* A full crew list runs the width of the slate, under the title, not beside it. */
+@media (min-width: 761px) {
+  .slate--long .slate__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .slate--long .slate__main {
+    border-right: 0;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .slate--long .slate__grid {
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 0;
+  }
+
+  .slate--long .slate__wide {
+    grid-column: span 2;
+  }
+
+  .slate--long .slate__wide:last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 .slate__grid dt {

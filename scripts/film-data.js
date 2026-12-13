@@ -5,9 +5,51 @@
 // poster), then set `src: 'videos/name.mp4'` and `poster: 'videos/name.jpg'`.
 // The reel switches to its own player and reads the real shape from the file.
 // Until then a slide plays the existing upload named in `fallback` (YouTube,
-// Vimeo or Instagram). A remake of someone else's film carries a `rights` line.
+// Vimeo or Instagram). `rights` is a small ownership line under the slate.
+//
+// credits: [label, names]. An array of names puts one on each line; a third
+// item, 'half', lets a short credit share its row with the next (use in pairs).
 
 window.FILMS = [
+  {
+    id: 'last-stop',
+    title: 'Last Stop',
+    client: 'Short film',
+    byline: 'Written & produced by Kondwani Phiri',
+    role: 'Writer, producer & co-editor',
+    when: 'Dec 2026',
+    aspect: '16 / 9',
+    src: null,
+    poster: 'https://i.ytimg.com/vi/RT2bZeFFDLM/maxresdefault.jpg',
+    fallback: { type: 'youtube', id: 'RT2bZeFFDLM', url: 'https://www.youtube.com/watch?v=RT2bZeFFDLM', label: 'Watch on YouTube' },
+    summary:
+      'A short film I wrote and produced for my CTPR 385 class at USC, and edited with Emmy Mercy. Filmed on location in Los Angeles.',
+    rights: 'A USC School of Cinematic Arts student film. © 2026 University of Southern California.',
+    credits: [
+      ['Directed by', 'Sinan Yurday & Emmy Mercy', 'half'],
+      ['Written & produced by', 'Kondwani Phiri', 'half'],
+      ['Executive producers', 'Joselito Seldera & Pranav Dhilip', 'half'],
+      ['Co-producer & 1st AD', 'Carson Davis', 'half'],
+      ['Cast', ['Dylan Bissett as Tony', 'Bella Mills as Lyla', 'Lara Botha as Alaya', 'Carson Davis as Liam', 'Florence Hargitt as Jade']],
+      ['Directors of photography', 'Bella Mills & Ben Flora', 'half'],
+      ['Editors', 'Emmy Mercy & Kondwani Phiri', 'half'],
+      ['Production design', 'Emmy Mercy & Sinan Yurday', 'half'],
+      ['Location scouting', 'Emmy Mercy, Sinan Yurday & Kondwani Phiri', 'half'],
+      ['Grip & gaffer', 'Lauren Tonsich & Bella Mills', 'half'],
+      ['Sound & boom operator', 'Lauren Tonsich', 'half'],
+      [
+        'Music',
+        [
+          '“Heavy” by The Marías (Atlantic Records)',
+          '“Wildflower” by Billie Eilish (Darkroom / Interscope Records)',
+          '“Out of the Woods” by Taylor Swift (Big Machine Records)',
+          '“Honesty” by Billy Joel (Columbia Records)',
+          '“1, 2 Step” by Ciara feat. Missy Elliott (LaFace Records)',
+        ],
+      ],
+      ['Special thanks', 'The Homeowners, USC School of Cinematic Arts Physical Production Office & FilmLA'],
+    ],
+  },
   {
     id: 'the-drama',
     title: 'The Drama',

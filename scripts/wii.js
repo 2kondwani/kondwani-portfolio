@@ -339,7 +339,7 @@
 
   const LISTS = {
     engineering: { title: 'Engineering', sub: 'Projects I’ve designed, built and tested' },
-    film: { title: 'FilmWare', sub: 'Shorts I’ve directed, and a screenplay' },
+    film: { title: 'FilmWare', sub: 'Shorts I’ve made, and a screenplay' },
     watched: { title: 'Titles I’ve Watched', sub: 'Recently logged on Letterboxd' },
     interests: { title: 'Interests', sub: 'Things I could talk about for hours' },
   };
@@ -879,7 +879,7 @@
       sfx('decide');
       const it = items.get(key);
       const credits = it.credits
-        ? `<dl class="wii-credits">${it.credits.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`
+        ? `<dl class="wii-credits">${it.credits.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${[].concat(v).map(esc).join('<br>')}</dd>`).join('')}</dl>`
         : '';
       const body = it.list === 'activity'
         ? `<ul>${it.more.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`

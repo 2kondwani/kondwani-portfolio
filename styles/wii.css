@@ -1094,6 +1094,7 @@ button.wii-item:focus-visible {
   grid-template-columns: fit-content(40%) 1fr;
   gap: 2px 14px;
   margin-top: 12px;
+  padding-right: 14px; /* clear of the scrollbar */
   font-size: 14px;
 }
 
