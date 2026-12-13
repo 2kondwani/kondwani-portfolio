@@ -1,10 +1,11 @@
-// The one constant frame: the Instax portrait from the homepage, always in the
-// center. `crop` trims the white Instax border (fractions of the 1284×2048 scan);
-// `focus` keeps the face in frame when the tile crops it further.
+// The one constant frame: the photo in the polaroid, always in the center. It's
+// the top two rows of a scan of two photo booth strips, cut to the polaroid's
+// window (46:62). `crop` can trim a scan's own border (fractions of the image);
+// `focus` keeps the subject in frame when the window crops it further.
 window.PROFILE_PHOTO = {
-  src: "images/kondwani.png",
-  crop: { x: 98 / 1284, y: 168 / 2048, w: 1078 / 1284, h: 1490 / 2048 },
-  focus: { x: 0.6, y: 0.38 },
+  src: "images/kondwani.jpg",
+  crop: { x: 0, y: 0, w: 1, h: 1 },
+  focus: { x: 0.5, y: 0.5 },
 };
 
 // Frames from the gallery on kondwaniphiri.com (Google Drive file IDs).

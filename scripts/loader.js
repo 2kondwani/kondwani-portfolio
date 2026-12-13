@@ -1,4 +1,4 @@
-// Landing: a shuffled mosaic of gallery photos with the Instax portrait dropped on top.
+// Landing: a shuffled mosaic of gallery photos with the polaroid dropped on top.
 // site.js drives it through window.Landing (start, skip, leave).
 (() => {
   const loader = document.getElementById('loader');
@@ -98,7 +98,7 @@
 
   let portrait = null;
 
-  // Scale the scan so its cropped region (inside the white Instax border)
+  // Scale the scan so its cropped region (inside any white border of its own)
   // covers the photo window, sliding toward the focus point.
   function fitPortrait() {
     if (!portrait) return;
@@ -126,7 +126,7 @@
       return;
     }
     portrait.className = 'polaroid__img';
-    portrait.alt = 'Portrait of Kondwani Phiri';
+    portrait.alt = 'Photo booth strips of Kondwani Phiri';
     polaroidPhoto.appendChild(portrait);
     fitPortrait();
     commitStyles(portrait);
